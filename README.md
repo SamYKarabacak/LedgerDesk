@@ -1,6 +1,6 @@
 # LedgerDesk
 
-**An offline desktop income and expense tracker by BravenDev.**
+**An offline desktop income and expense tracker by SamYKar.**
 
 Record payments and spending, keep currencies separate, export your records,
 and back up your ledger. The Windows download includes its own Python and
@@ -92,5 +92,5 @@ lists the release checks and links to the Windows test reports.
 
 ## Credits and license
 
-Created by **SamYKar / BravenDev**. Application code uses the [MIT license](LICENSE).
+Created by **SamYKar**. Application code uses the [MIT license](LICENSE).
 Bundled runtime components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
