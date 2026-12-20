@@ -1,26 +1,20 @@
 # LedgerDesk
 
-**An offline desktop income and expense tracker by SamYKar.**
+Track income and expenses offline. LedgerDesk keeps each currency separate,
+shows where your money goes, and exports the filtered transactions to CSV.
 
-Record payments and spending, keep currencies separate, export your records,
-and back up your ledger. The Windows download includes its own Python and
-Tcl/Tk runtime: extract the ZIP and open **LedgerDesk.exe**.
-
-![LedgerDesk displaying fictional sample transactions](docs/preview.png)
+**[Download for Windows x64 (ZIP)](https://github.com/SamYKarabacak/LedgerDesk/releases/download/v1.1.0/LedgerDesk-v1.1.0-Windows-x64.zip)** · [SHA-256](https://github.com/SamYKarabacak/LedgerDesk/releases/download/v1.1.0/LedgerDesk-v1.1.0-Windows-x64.zip.sha256) · [Release notes](https://github.com/SamYKarabacak/LedgerDesk/releases/tag/v1.1.0) · [User guide](docs/USER_GUIDE.md)
 
 ## Download and run
 
-[Download the Windows app](https://github.com/SamYKarabacak/LedgerDesk/releases/download/v1.1.0/LedgerDesk-v1.1.0-Windows-x64.zip) · [Release notes](https://github.com/SamYKarabacak/LedgerDesk/releases/tag/v1.1.0)
+1. Extract the entire ZIP on Windows 10 or 11 (x64).
+2. Open **LedgerDesk.exe**. Python and Tcl/Tk are included.
 
-1. Open this repository's **Releases** page.
-2. Download **LedgerDesk-v1.1.0-Windows-x64.zip**.
-3. Extract the entire ZIP and double-click **LedgerDesk.exe**.
+Keep the `app` and `runtime` folders beside the EXE. To try the app with
+fictional transactions, open PowerShell in the extracted folder and run
+`.\LedgerDesk.exe --demo`.
 
-Designed for Windows 10/11 on x64 PCs. No Python installation, account,
-subscription, or API key is required. Keep the `app` and `runtime` folders
-beside the EXE when moving or sharing the application folder.
-
-For sample records, launch `LedgerDesk.exe --demo` from a terminal.
+![LedgerDesk in demo mode with USD income, expenses and cash flow](docs/preview.png)
 
 ## Features
 
@@ -35,7 +29,7 @@ For sample records, launch `LedgerDesk.exe --demo` from a terminal.
 
 Net cash flow describes selected records, not an opening bank balance. No
 currency conversion is applied. The app starts with an empty ledger; the
-screenshot and demo use fictional data. See [the user guide](docs/USER_GUIDE.md).
+screenshot and demo use fictional data.
 
 ## Your data
 
