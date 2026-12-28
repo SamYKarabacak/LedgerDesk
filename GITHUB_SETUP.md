@@ -1,11 +1,10 @@
 # Building and publishing LedgerDesk
 
-The repository holds the source. Ready-to-run Windows packages and checksums
-are attached to [releases](https://github.com/SamYKarabacak/LedgerDesk/releases).
+Download the portable Windows app and checksum from [Releases](https://github.com/SamYKarabacak/LedgerDesk/releases).
 
 ## Work on the source
 
-Clone the repository and run it with Python 3.10+ and Tcl/Tk:
+Clone the repository and run it with Python 3.10+ and Tcl/Tk.
 
 ```sh
 git clone https://github.com/SamYKarabacak/LedgerDesk.git
@@ -17,7 +16,7 @@ Use `python income_tracker.py --demo` for temporary sample records.
 `.gitignore` excludes databases, CSV exports, logs, build outputs, and the
 build cache. Check the files you are committing before pushing.
 
-Run the source tests with:
+Run the source tests after making changes.
 
 ```sh
 python -m unittest discover -s tests -p "test_*.py" -v
@@ -31,11 +30,25 @@ packaged EXE on Windows.
 
 After the run passes, download **LedgerDesk-Windows-x64** from its Artifacts.
 It contains the application ZIP and its SHA-256 checksum. Extract the complete
-application ZIP and open `LedgerDesk.exe`; keep its `app` and `runtime`
+application ZIP and open `LedgerDesk.exe`. Keep its `app` and `runtime`
 folders beside it.
 
 [VERIFICATION.md](VERIFICATION.md) records checks for the published 1.1.0 ZIP.
 A new build has its own workflow results and checksum.
+
+### Build locally on Ubuntu
+
+```sh
+sudo apt-get update
+sudo apt-get install -y gcc-mingw-w64-x86-64 msitools
+python scripts/build_windows.py
+```
+
+The build writes `dist/LedgerDesk-v1.1.0-Windows-x64.zip`. Check [runtime versions and hashes](packaging/windows/runtime.lock.json) before updating dependencies.
+
+### Check a build
+
+Run `python income_tracker.py --self-test-report self-test-report.json` or pass the same arguments to `LedgerDesk.exe`. The check opens a temporary window, tests persistence and exports, and writes a JSON report using isolated data.
 
 ## Publish a new version
 
@@ -51,4 +64,4 @@ exists for that tag, it leaves the release in place and keeps the new build
 in Actions artifacts.
 
 Release automation uses GitHub's built-in token. Write permission is limited
-to the draft-release job; no personal access token is required.
+to the draft-release job.
